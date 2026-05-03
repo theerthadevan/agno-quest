@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply m-0 min-h-screen bg-zinc-950 text-zinc-200 font-serif;
+  }
+  #root {
+    @apply min-h-screen w-full max-w-none border-0 text-left;
+  }
+}
+
+@keyframes story-beat-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-beat-enter {
+  animation: story-beat-in 0.45s ease-out forwards;
+}
+
+@keyframes npc-stat-flash {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(251, 191, 36, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-color: rgba(245, 158, 11, 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 10px rgba(251, 191, 36, 0),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border-color: rgba(39, 39, 42, 0.9);
+  }
+}
+
+.npc-card-stat-bump {
+  animation: npc-stat-flash 0.65s ease-out forwards;
+}
